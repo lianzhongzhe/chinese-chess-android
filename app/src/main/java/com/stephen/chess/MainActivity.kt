@@ -64,6 +64,7 @@ class MainActivity : Activity() {
     private var advHash = 0
 
     private var aiToken = 0
+    private var aiThread: Thread? = null
 
     private lateinit var statusView: TextView
     private lateinit var chessView: ChessView
@@ -269,9 +270,24 @@ class MainActivity : Activity() {
 
     // ==================== 对局逻辑 ====================
 
-    private fun startNewGame() {
+    // 取消正在跑的 AI 搜索并等它退出，避免和 UI 线程同时改引擎状态
+    private fun stopAI() {
         aiToken++
+        engine.stop = true
+        val t = aiThread
+        aiThread = null
+        t?.interrupt()
+        if (t != null && t.isAlive) {
+            try {
+                t.join(1000)
+            } catch (_: InterruptedException) {
+            }
+        }
         thinking = false
+    }
+
+    private fun startNewGame() {
+        stopAI()
         TT.clear()
         engine.setupInitial()
         gameHashes.clear()
@@ -402,10 +418,11 @@ class MainActivity : Activity() {
         val gh = ArrayList<Int>()
         for (i in 0 until gameHashes.size - 1) gh.add(gameHashes[i])
 
-        Thread {
+        val th = Thread {
             try {
                 Thread.sleep(350)
             } catch (_: InterruptedException) {
+                return@Thread
             }
             if (token != aiToken) return@Thread
             engine.setGameHistory(gh)
@@ -456,7 +473,10 @@ class MainActivity : Activity() {
                     updateAdvBar()
                 }
             }
-        }.apply { isDaemon = true }.start()
+        }
+        th.isDaemon = true
+        aiThread = th
+        th.start()
     }
 
     private fun onUndo() {
@@ -485,8 +505,7 @@ class MainActivity : Activity() {
         targets = IntArray(0)
         advScoreRed = null
         advHash = 0
-        aiToken++
-        thinking = false
+        stopAI()
         render()
         if (isAiTurn()) scheduleAI()
     }
@@ -796,7 +815,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
-        aiToken++
+        stopAI()
         try {
             btSocket?.close()
         } catch (_: Exception) {
