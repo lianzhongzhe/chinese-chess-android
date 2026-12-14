@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 棋子外环 -->
+    <path
+        android:fillColor="#FDF6E3"
+        android:strokeColor="#C0392B"
+        android:strokeWidth="3.5"
+        android:pathData="M54,26 A28,28 0 1,1 53.99,26 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C0392B"
+        android:strokeWidth="1.2"
+        android:pathData="M54,31 A23,23 0 1,1 53.99,31 Z" />
+    <!-- 简化棋盘横线：代表象棋 -->
+    <path
+        android:strokeColor="#C0392B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M42,45 H66 M42,54 H66 M42,63 H66" />
+</vector>
