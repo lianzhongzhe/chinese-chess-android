@@ -37,6 +37,19 @@ class EngineTest {
     }
 
     @Test
+    fun pieceCharMatchesPieceType() {
+        // 常量顺序是 HORSE(11) 在前、ROOK(12) 在后；字表必须与之对齐，别把车马标反
+        assertEquals('馬'.code, PIECE_CHAR[R_HORSE])
+        assertEquals('車'.code, PIECE_CHAR[R_ROOK])
+        assertEquals('馬'.code, PIECE_CHAR[B_HORSE])
+        assertEquals('車'.code, PIECE_CHAR[B_ROOK])
+        assertEquals('帥'.code, PIECE_CHAR[R_KING])
+        assertEquals('將'.code, PIECE_CHAR[B_KING])
+        assertEquals('炮'.code, PIECE_CHAR[R_CANNON])
+        assertEquals('炮'.code, PIECE_CHAR[B_CANNON])
+    }
+
+    @Test
     fun initialMoves() {
         val e = newEngine()
         val n = e.generateMoves(false)

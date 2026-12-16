@@ -26,8 +26,8 @@ const val MAX_PLY = 512
 
 val PIECE_CHAR = intArrayOf(
     0, 0, 0, 0, 0, 0, 0, 0,
-    '帥'.code, '仕'.code, '相'.code, '車'.code, '馬'.code, '炮'.code, '兵'.code, 0,
-    '將'.code, '士'.code, '象'.code, '車'.code, '馬'.code, '炮'.code, '卒'.code
+    '帥'.code, '仕'.code, '相'.code, '馬'.code, '車'.code, '炮'.code, '兵'.code, 0,
+    '將'.code, '士'.code, '象'.code, '馬'.code, '車'.code, '炮'.code, '卒'.code
 )
 
 fun SRC(m: Int): Int = (m ushr 8) and 0xFF
